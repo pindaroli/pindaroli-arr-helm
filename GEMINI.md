@@ -2,6 +2,14 @@
 
 This file provides context and guidance for Gemini when working with this Helm charts repository.
 
+## Hub della Federazione
+
+Questo repository fa parte della federazione homelab il cui Hub SSoT è `k8s-lab`:
+- Manuale operativo Hub: [`../k8s-lab/GEMINI.md`](../k8s-lab/GEMINI.md)
+- Manifest federazione: [`../k8s-lab/federation.json`](../k8s-lab/federation.json)
+- Indice federato: [`../k8s-lab/wiki/_meta/federated_index.md`](../k8s-lab/wiki/_meta/federated_index.md)
+- Fonti canoniche: [`../k8s-lab/rete.json`](../k8s-lab/rete.json), [`../k8s-lab/storage.json`](../k8s-lab/storage.json)
+
 ## Repository Overview
 
 This repository contains Helm charts for Kubernetes applications maintained by Pindaroli/Pindaroli. The primary focus is on the **Servarr stack** (Sonarr, Radarr, Lidarr, etc.) and related media services.
