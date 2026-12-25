@@ -1812,6 +1812,9 @@ recyclarr:
   # Cron schedule — default: every 12 hours
   schedule: "0 */12 * * *"
 
+  # Auto-cleanup finished/failed Jobs after N seconds (default: 7 days)
+  ttlSecondsAfterFinished: 604800
+
   # Persistence for repository cache and logs
   persistence:
     enabled: false

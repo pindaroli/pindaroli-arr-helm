@@ -16,6 +16,7 @@ spec:
   failedJobsHistoryLimit: 1
   jobTemplate:
     spec:
+      ttlSecondsAfterFinished: {{ .Values.recyclarr.ttlSecondsAfterFinished | default 604800 }}
       template:
         metadata:
           labels:
