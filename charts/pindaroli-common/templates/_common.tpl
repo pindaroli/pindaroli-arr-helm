@@ -9,6 +9,10 @@ Pass a dictionary with:
 {{- $component := .component -}}
 {{- $compValues := index $root.Values $component -}}
 {{- $persistence := $compValues.persistence | default dict -}}
+{{- $mountMedia := true -}}
+{{- if hasKey $persistence "mountMedia" -}}
+  {{- $mountMedia = $persistence.mountMedia -}}
+{{- end -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -47,9 +51,9 @@ spec:
       serviceAccountName: {{ $compValues.serviceAccount.name | default (printf "%s-%s" $root.Release.Name $component) }}
       securityContext:
         {{- toYaml $compValues.podSecurityContext | nindent 8 }}
-      {{- if or (and $root.Values.jellyfin.persistence.media.enabled $persistence.enabled $persistence.createInitContainer) $compValues.initContainers }}
+      {{- if or (and $root.Values.jellyfin.persistence.media.enabled $persistence.enabled $mountMedia $persistence.createInitContainer) $compValues.initContainers }}
       initContainers:
-        {{- if and $root.Values.jellyfin.persistence.media.enabled $persistence.enabled $persistence.createInitContainer }}
+        {{- if and $root.Values.jellyfin.persistence.media.enabled $persistence.enabled $mountMedia $persistence.createInitContainer }}
         - name: init-directories
           image: busybox
           command: ['sh', '-c', 'mkdir -p /media/{{ $persistence.path }} /media/{{ $root.Values.qbittorrent.persistence.path }} && chown -R 1000:1000 /media/{{ $persistence.path }} /media/{{ $root.Values.qbittorrent.persistence.path }}']
@@ -65,17 +69,18 @@ spec:
         - name: config
           {{- if $persistence.enabled }}
           persistentVolumeClaim:
-            claimName: {{ $persistence.existingClaim | default (printf "%s-%s" $root.Release.Name $component) }}
+            claimName: {{ $persistence.existingClaim | default ($persistence.claimName | default (printf "%s-%s" $root.Release.Name $component)) }}
           {{- else }}
           emptyDir: { }
           {{- end }}
+        {{- if and $root.Values.jellyfin.persistence.media.enabled $persistence.enabled $mountMedia }}
         - name: media
-          {{- if and $root.Values.jellyfin.persistence.media.enabled $persistence.enabled }}
           persistentVolumeClaim:
             claimName: {{ $persistence.mediaClaim | default ($root.Values.jellyfin.persistence.media.existingClaim | default (printf "%s-jellyfin-media" $root.Release.Name)) }}
-          {{- else }}
+        {{- else if $mountMedia }}
+        - name: media
           emptyDir: { }
-          {{- end }}
+        {{- end }}
         {{- if $persistence.additionalVolumes }}
           {{- $persistence.additionalVolumes | toYaml | nindent 8 }}
         {{- end }}
@@ -88,7 +93,7 @@ spec:
           volumeMounts:
             - mountPath: {{ $persistence.configPath | default (eq $component "jellyseerr" | ternary "/app/config" "/config") }}
               name: config
-          {{- if and $root.Values.jellyfin.persistence.media.enabled $persistence.enabled }}
+          {{- if and $root.Values.jellyfin.persistence.media.enabled $persistence.enabled $mountMedia }}
             - mountPath: /media
               name: media
           {{- end }}
@@ -243,7 +248,7 @@ Pass a dictionary with:
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
-  name: {{ $root.Release.Name }}-{{ $component }}
+  name: {{ $compValues.persistence.claimName | default (printf "%s-%s" $root.Release.Name $component) }}
   labels:
     app.kubernetes.io/name: {{ $component }}
     app.kubernetes.io/instance: {{ $root.Release.Name | quote }}
