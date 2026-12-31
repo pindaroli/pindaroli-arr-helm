@@ -135,6 +135,15 @@ entries:
     version: 1.2.6
   pindaroli-common:
   - apiVersion: v2
+    created: "2026-12-31T20:19:11.85062148Z"
+    description: Pindaroli Homelab common Helm library chart
+    digest: cc9383c4ef5e4e749d9286b9ca2ba3e288a1faf4164c0f53edcd33571f91af9c
+    name: pindaroli-common
+    type: library
+    urls:
+    - https://github.com/pindaroli/pindaroli-arr-helm/releases/download/pindaroli-common-1.1.0/pindaroli-common-1.1.0.tgz
+    version: 1.1.0
+  - apiVersion: v2
     created: "2026-12-31T06:19:17.868241633Z"
     description: Pindaroli Homelab common Helm library chart
     digest: f11570886c6814ea5cacdebb641dde0e66ee2abaa814574382021f12a3635791
@@ -212,6 +221,42 @@ entries:
     - https://github.com/pindaroli/pindaroli-arr-helm/releases/download/searxng-1.2.6/searxng-1.2.6.tgz
     version: 1.2.6
   servarr:
+  - apiVersion: v2
+    appVersion: 1.1.7
+    created: "2026-12-31T20:19:12.210809188Z"
+    dependencies:
+    - name: pindaroli-common
+      repository: file://../pindaroli-common
+      version: 1.1.0
+    description: Pindaroli Servarr Helm Chart
+    digest: f4370fcc83b959f6772a31c5c43f3e97981a88e45847763b9313d269d30caa8c
+    home: https://github.com/pindaroli/pindaroli-arr-helm/tree/main/charts/servarr
+    icon: https://pindaroli.github.io/pindaroli-arr-helm//images/pindaroli.svg
+    keywords:
+    - kubernetes
+    - bazarr
+    - lidarr
+    - minimserver
+    - sonarr
+    - radarr
+    - readarr
+    - flaresolverr
+    - jellyfin
+    - jellyseerr
+    - qbittorrent
+    - prowlarr
+    - cleanuperr
+    - recyclarr
+    - autobrr
+    maintainers:
+    - name: pindaroli
+      url: https://github.com/pindaroli
+    name: servarr
+    sources:
+    - https://github.com/Servarr
+    urls:
+    - https://github.com/pindaroli/pindaroli-arr-helm/releases/download/servarr-1.12.0/servarr-1.12.0.tgz
+    version: 1.12.0
   - apiVersion: v2
     appVersion: 1.1.7
     created: "2026-12-31T06:19:18.326735953Z"
@@ -2785,4 +2830,4 @@ entries:
     urls:
     - https://github.com/pindaroli/pindaroli-arr-helm/releases/download/traefik-whitelist-ddns-1.2.6/traefik-whitelist-ddns-1.2.6.tgz
     version: 1.2.6
-generated: "2026-12-31T06:19:18.779860619Z"
+generated: "2026-12-31T20:19:12.577477505Z"
