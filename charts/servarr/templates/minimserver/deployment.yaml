@@ -121,4 +121,12 @@ spec:
           persistentVolumeClaim:
             claimName: {{ .Values.minimserver.persistence.media.existingClaim }}
         {{- end }}
+      {{- with .Values.minimserver.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.minimserver.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
 {{- end }}

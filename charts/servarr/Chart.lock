@@ -1,6 +1,6 @@
 dependencies:
 - name: pindaroli-common
   repository: file://../pindaroli-common
-  version: 1.0.4
-digest: sha256:7868fa42c2defe9e07bbfa69d162242bce9b44c0ed91d1c3de69a36751666ead
-generated: "2026-09-10T21:25:47.539521+02:00"
+  version: 1.0.5
+digest: sha256:19b45184a2b0501a80ef48390f952157e486e083b713c66e95987ce8b4c5dfcf
+generated: "2026-12-30T21:55:30.028703+01:00"

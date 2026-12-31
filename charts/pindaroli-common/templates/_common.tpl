@@ -72,7 +72,7 @@ spec:
         - name: media
           {{- if and $root.Values.jellyfin.persistence.media.enabled $persistence.enabled }}
           persistentVolumeClaim:
-            claimName: {{ $root.Values.jellyfin.persistence.media.existingClaim | default (printf "%s-jellyfin-media" $root.Release.Name) }}
+            claimName: {{ $persistence.mediaClaim | default ($root.Values.jellyfin.persistence.media.existingClaim | default (printf "%s-jellyfin-media" $root.Release.Name)) }}
           {{- else }}
           emptyDir: { }
           {{- end }}
